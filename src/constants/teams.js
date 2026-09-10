@@ -265,7 +265,7 @@ export const teamData = [
         linkedin: 'https://www.linkedin.com/in/vardaan-yadav-51b5b93ba?utm_source=share_via&utm_content=profile&utm_medium=member_android',
       },
       {
-        id: 'anmol-panjvani',
+        id: 'anmol-panjwani',
         fullName: 'Anmol Panjvani',
         role: 'Core Member',
         sentence: ' A platform to learn, lead, and create unforgettable experiences.',
