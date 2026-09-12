@@ -124,7 +124,7 @@ export const teamData = [
         role: 'Core Member',
         sentence: ' A platform to hone my skills.',
         word: 'Determined',
-        image: 'Shrinivas Medewar.jpg',
+        image: 'Shrinivas Medewar.jpeg',
         linkedin: 'https://www.linkedin.com/in/shrinivas-medewar-374a86219?utm_source=share_via&utm_content=profile&utm_medium=member_android',
       },
     ],
