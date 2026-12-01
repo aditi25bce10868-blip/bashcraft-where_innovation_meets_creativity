@@ -1,3 +1,4 @@
+
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/events/Reveal";
@@ -9,29 +10,11 @@ import { BackToTop } from "@/components/events/BackToTop";
 import Navbar from "@/components/Navbar";
 
 /**
- * Events.jsx — Final consolidated Events page for BashCraft Club.
- * Renders the hero + Upcoming / Archive typographic lists.
- *
- * Speakers (BashNex'26) with domains:
- *   UI/UX             → Avinash Bussa
- *   AI + Prompt       → Mukesh Kala
- *   Manager/VP/PIS    → Azmina Poddar
- *   HR                → Dr. Ashish Mittal
- *   Mechanical        → Mahesh Kumar Singh
- *   Software          → Saptarshi De
- *   Quant Finance     → Harshil Chaudhary
- *   Automobile        → Parul Pradhan
+ * Events.jsx — BashCraft Club Events Page.
+ * Displays upcoming events and the archived event collection.
  */
 
-const upcoming = [
-  {
-    slug: "/events/social-loop",
-    index: "01",
-    title: "Social Loop",
-    category: "Stage · Freshers' Talent Show",
-    date: "13 SEP · 2026",
-  },
-];
+const upcoming = [];
 
 const archived = [
   {
@@ -54,6 +37,13 @@ const archived = [
     title: "Investathon",
     category: "Finance Hackathon × Zerodha",
     date: "26 · MAR",
+  },
+  {
+    slug: "/events/social-loop",
+    index: "04",
+    title: "Social Loop",
+    category: "Stage · Freshers' Talent Show",
+    date: "13 SEP · 2026",
   },
 ];
 
@@ -99,7 +89,6 @@ export default function Events() {
 
 function EventList({ eyebrow, heading, items, empty, accent }) {
   const isOrange = accent === "orange";
-
   const accentColor = isOrange ? "#FF6A00" : "#B00020";
 
   return (
@@ -173,7 +162,6 @@ function EventList({ eyebrow, heading, items, empty, accent }) {
         )}
       </div>
 
-      {/* Color-only hover rules */}
       <style>{`
         .group:hover h3 {
           color: ${accentColor};
