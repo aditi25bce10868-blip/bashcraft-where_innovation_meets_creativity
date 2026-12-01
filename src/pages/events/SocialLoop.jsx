@@ -3,21 +3,23 @@ import { motion } from "framer-motion";
 import {
   CalendarDays,
   MapPin,
-  Sparkles,
   Trophy,
   Music2,
-  Users,
+  Sparkles,
   Star,
+  ArrowDown,
+  Mic2,
+  Heart,
+  Zap,
 } from "lucide-react";
 
 import { EventPageShell } from "@/components/events/EventPageShell";
 import { Reveal } from "@/components/events/Reveal";
 import { Gallery } from "@/components/events/Gallery";
-import { SmoothScroll } from "@/components/events/SmoothScroll";
 
 import cover from "@/assets/events/social-loop-cover.jpeg";
 
-// Automatically loads all photographs placed inside:
+// Automatically detects photographs added to this folder:
 // src/assets/events/social-loop/
 const galleryFiles = import.meta.glob(
   "../../assets/events/social-loop/*.{jpg,jpeg,png,webp}",
@@ -32,344 +34,499 @@ const galleryImages = Object.entries(galleryFiles)
   .sort(([a], [b]) => a.localeCompare(b))
   .map(([path, src], index) => ({
     src,
-    alt: `Social Loop event photograph ${index + 1}`,
+    alt: `Social Loop memory ${index + 1}`,
+    span: index === 0 ? "wide" : index === 2 ? "tall" : "std",
   }));
 
 const winners = [
   {
-    position: "01",
-    award: "1st Place",
+    place: "01",
+    title: "1ST PLACE",
     name: "Vaibhavi Aarya",
-    performance: "Soulful four-song mashup with karaoke",
-    description:
-      "A beautiful musical performance that brought melody and emotion to the stage.",
-    icon: Music2,
-    color: "#FFB347",
+    performance: "Soulful Musical Mashup",
+    detail:
+      "A soulful mashup of four songs with karaoke, bringing melody and emotion to the stage.",
+    symbol: "🥇",
+    color: "#FFC857",
   },
   {
-    position: "02",
-    award: "2nd Place",
+    place: "02",
+    title: "2ND PLACE",
     name: "Vihaan & Team",
-    performance: "Live band performance",
-    description:
-      "A powerful musical act that brought incredible energy and set the stage on fire.",
-    icon: Music2,
-    color: "#C0C0C0",
+    performance: "Band Performance",
+    detail:
+      "A powerful band performance that set the stage on fire with music and energy.",
+    symbol: "🥈",
+    color: "#C5C9D0",
   },
   {
-    position: "03",
-    award: "3rd Place",
+    place: "03",
+    title: "3RD PLACE",
     name: "Lasya Duo",
-    performance: "Dance performance",
-    description:
-      "A performance packed with rhythm, expression and energy.",
-    icon: Star,
-    color: "#CD7F32",
+    performance: "Dance Performance",
+    detail:
+      "A performance packed with rhythm, expression and unstoppable energy.",
+    symbol: "🥉",
+    color: "#D99A63",
   },
 ];
 
 const highlights = [
   {
     number: "01",
-    title: "Discovering Talent",
-    description:
-      "A platform for freshers to step forward, explore their potential and showcase their creativity.",
+    icon: Mic2,
+    title: "Find Your Voice",
+    text: "A stage where freshers could step forward and let their talent speak.",
   },
   {
     number: "02",
-    title: "Celebrating Creativity",
-    description:
-      "From soulful music to expressive dance, every performance brought something unique to the stage.",
+    icon: Zap,
+    title: "Feel The Energy",
+    text: "Music, dance and performances that kept the spirit of the event alive.",
   },
   {
     number: "03",
-    title: "Creating Memories",
-    description:
-      "An evening of confidence, connection and unforgettable moments for the BashCraft community.",
+    icon: Heart,
+    title: "Make It Memorable",
+    text: "A shared experience that brought people together through creativity.",
   },
 ];
 
+const fadeUp = {
+  hidden: { opacity: 0, y: 55 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.8,
+      ease: [0.16, 1, 0.3, 1],
+    },
+  },
+};
+
+const stagger = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.15,
+    },
+  },
+};
+
 export default function SocialLoop() {
   return (
-    <>
-      <SmoothScroll />
+    <EventPageShell
+      eyebrow="EVENT ARCHIVE · FRESHERS' TALENT SHOW"
+      title="SOCIAL LOOP"
+      date="13 SEP 2026"
+      tag="THE STAGE WAS OURS"
+      cover={cover}
+      coverAlt="Social Loop — BashCraft Club Freshers' Talent Show"
+      readingMinutes={4}
+    >
+      {/* CINEMATIC INTRO */}
+      <section className="relative mb-28 overflow-hidden py-8 sm:py-14">
 
-      <EventPageShell
-        eyebrow="EVENT RECAP · FRESHERS' TALENT SHOW"
-        title="SOCIAL LOOP"
-        date="13 SEP 2026"
-        tag="THE STAGE WAS OURS"
-        cover={cover}
-        coverAlt="Social Loop — BashCraft Club Freshers' Talent Show"
-        readingMinutes={4}
-      >
-        {/* INTRODUCTION */}
-        <Reveal className="mb-20">
-          <div className="mono-label mb-6 flex items-center gap-2 text-flame">
-            <Sparkles className="h-4 w-4" />
-            // THE STORY
+        {/* Animated background lights */}
+        <motion.div
+          animate={{
+            x: [0, 40, -25, 0],
+            opacity: [0.18, 0.35, 0.2, 0.18],
+          }}
+          transition={{
+            duration: 9,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+          className="pointer-events-none absolute -left-28 top-0 h-72 w-72 rounded-full bg-flame/20 blur-[100px]"
+        />
+
+        <motion.div
+          animate={{
+            x: [0, -35, 30, 0],
+            opacity: [0.12, 0.28, 0.15, 0.12],
+          }}
+          transition={{
+            duration: 11,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+          className="pointer-events-none absolute -right-28 bottom-0 h-72 w-72 rounded-full bg-vibrant-scarlet/20 blur-[100px]"
+        />
+
+        <Reveal>
+          <div className="mono-label mb-7 flex items-center gap-3 text-flame">
+            <span className="h-2 w-2 animate-pulse rounded-full bg-flame" />
+            THE STORY BEHIND THE SPOTLIGHT
           </div>
 
-          <h2 className="font-display text-3xl font-bold leading-tight tracking-tight sm:text-5xl">
-            Some events entertain.
+          <h2 className="font-display text-4xl font-black leading-[1.05] tracking-tight sm:text-6xl">
+            Not just a stage.
             <br />
-            <span className="text-flame">
-              Others create memories.
-            </span>
-          </h2>
-
-          <p className="mt-8 text-lg leading-relaxed text-stark-white/75 sm:text-xl">
-            Social Loop was one such experience for BashCraft Club.
-            Organised as a Freshers' Talent Show at VIT Bhopal, it
-            brought together creativity, confidence and extraordinary
-            talent on one stage.
-          </p>
-
-          <p className="mt-5 text-base leading-relaxed text-stark-white/60 sm:text-lg">
-            From soulful singing and energetic dance performances to
-            musical acts and captivating expressions, the event
-            transformed the stage into a celebration of individuality
-            and artistic spirit. It gave newcomers an opportunity to
-            step beyond their comfort zones, showcase their abilities
-            and connect through creativity.
-          </p>
-
-          <p className="mt-5 text-base leading-relaxed text-stark-white/60 sm:text-lg">
-            More than a talent show, Social Loop became a celebration
-            of emerging performers and the unforgettable memories
-            created when people come together to share what they love.
-          </p>
-        </Reveal>
-
-        {/* EVENT DETAILS */}
-        <Reveal className="mb-20" delay={0.05}>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <DetailCard
-              icon={CalendarDays}
-              label="EVENT DATE"
-              value="13 September 2026"
-            />
-
-            <DetailCard
-              icon={MapPin}
-              label="VENUE"
-              value="AB-1 AUDI-1, VIT Bhopal"
-            />
-          </div>
-        </Reveal>
-
-        {/* EVENT HIGHLIGHTS */}
-        <Reveal className="mb-10">
-          <div className="mono-label mb-5 flex items-center gap-2 text-flame">
-            <Sparkles className="h-4 w-4" />
-            // WHAT MADE IT SPECIAL
-          </div>
-
-          <h2 className="font-display text-4xl font-bold leading-tight tracking-tight sm:text-6xl">
-            More than a
-            <br />
-            <span className="text-[color:var(--ink-muted)]">
-              talent show.
-            </span>
-          </h2>
-        </Reveal>
-
-        <div className="mb-20 grid gap-4 sm:grid-cols-3">
-          {highlights.map((item, index) => (
-            <motion.div
-              key={item.number}
-              initial={{ opacity: 0, y: 35 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{
-                duration: 0.7,
-                delay: index * 0.12,
-                ease: [0.16, 1, 0.3, 1],
-              }}
-              whileHover={{ y: -7 }}
-              className="glass-card rounded-2xl p-6 transition-colors duration-300 hover:border-flame/50"
+            <motion.span
+              initial={{ backgroundPosition: "100% 50%" }}
+              whileInView={{ backgroundPosition: "0% 50%" }}
+              viewport={{ once: true }}
+              transition={{ duration: 1.5 }}
+              className="bg-gradient-to-r from-flame via-[#FFB347] to-vibrant-scarlet bg-[length:200%_auto] bg-clip-text text-transparent"
             >
-              <div className="mono-label mb-8 text-flame">
-                {item.number}
-              </div>
+              A moment to shine.
+            </motion.span>
+          </h2>
 
-              <h3 className="font-display text-xl font-bold text-stark-white sm:text-2xl">
-                {item.title}
-              </h3>
+          <p className="mt-8 max-w-3xl text-lg leading-relaxed text-stark-white/70 sm:text-xl">
+            Some events entertain. Others leave a mark.
+            Social Loop was one of those experiences — one of
+            BashCraft Club's most successful and memorable
+            celebrations of talent at VIT Bhopal.
+          </p>
 
-              <p className="mt-4 text-sm leading-relaxed text-stark-white/55 sm:text-base">
-                {item.description}
-              </p>
-            </motion.div>
+          <p className="mt-5 max-w-3xl text-base leading-relaxed text-stark-white/55 sm:text-lg">
+            A Freshers' Talent Show that brought together
+            extraordinary creativity, confidence and passion.
+            The stage became a place where newcomers could
+            express themselves, discover their strengths and
+            share their talents with an audience.
+          </p>
+        </Reveal>
+
+        <motion.div
+          animate={{ y: [0, 10, 0] }}
+          transition={{ duration: 2.2, repeat: Infinity }}
+          className="mt-12 flex items-center gap-3 text-flame"
+        >
+          <ArrowDown className="h-5 w-5" />
+          <span className="mono-label">REVISIT THE MOMENT</span>
+        </motion.div>
+      </section>
+
+      {/* MOVING MARQUEE */}
+      <div className="relative mb-24 -mx-6 overflow-hidden border-y border-stark-white/10 bg-stark-white/[0.025] py-5 sm:-mx-10">
+        <motion.div
+          animate={{ x: ["0%", "-50%"] }}
+          transition={{
+            duration: 24,
+            repeat: Infinity,
+            ease: "linear",
+          }}
+          className="flex w-max items-center whitespace-nowrap"
+        >
+          {[0, 1, 2, 3].map((item) => (
+            <div
+              key={item}
+              className="flex items-center gap-8 px-4"
+            >
+              {[
+                "MUSIC",
+                "DANCE",
+                "CREATIVITY",
+                "CONFIDENCE",
+                "TALENT",
+                "MEMORIES",
+              ].map((word) => (
+                <span
+                  key={`${item}-${word}`}
+                  className="font-display text-2xl font-black tracking-widest text-stark-white/70 sm:text-4xl"
+                >
+                  {word}
+                  <span className="ml-8 text-flame">✳</span>
+                </span>
+              ))}
+            </div>
           ))}
+        </motion.div>
+      </div>
+
+      {/* EVENT DETAILS */}
+      <Reveal className="mb-28">
+        <div className="mono-label mb-7 text-flame">
+          // THE EVENT
         </div>
 
-        {/* WINNERS */}
-        <Reveal className="mb-10">
-          <div className="mono-label mb-5 flex items-center gap-2 text-flame">
+        <div className="grid gap-4 sm:grid-cols-2">
+          <DetailCard
+            icon={CalendarDays}
+            label="DATE"
+            value="13 September 2026"
+            number="01"
+          />
+
+          <DetailCard
+            icon={MapPin}
+            label="VENUE"
+            value="AB-1 AUDI-1, VIT Bhopal"
+            number="02"
+          />
+        </div>
+      </Reveal>
+
+      {/* HIGHLIGHTS */}
+      <section className="mb-28">
+        <Reveal>
+          <div className="mono-label mb-6 flex items-center gap-2 text-flame">
+            <Sparkles className="h-4 w-4" />
+            // THE EXPERIENCE
+          </div>
+
+          <h2 className="font-display text-4xl font-black leading-tight sm:text-6xl">
+            Three things.
+            <br />
+            <span className="text-stark-white/35">
+              One unforgettable event.
+            </span>
+          </h2>
+        </Reveal>
+
+        <motion.div
+          variants={stagger}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.15 }}
+          className="mt-12 grid gap-4 sm:grid-cols-3"
+        >
+          {highlights.map((item) => {
+            const Icon = item.icon;
+
+            return (
+              <motion.div
+                key={item.number}
+                variants={fadeUp}
+                whileHover={{
+                  y: -10,
+                  scale: 1.02,
+                  transition: { duration: 0.25 },
+                }}
+                className="group relative overflow-hidden rounded-2xl border border-stark-white/10 bg-stark-white/[0.035] p-6 transition-colors duration-500 hover:border-flame/60 hover:bg-flame/[0.06] sm:p-7"
+              >
+                <span className="absolute right-5 top-4 font-display text-6xl font-black text-stark-white/[0.045]">
+                  {item.number}
+                </span>
+
+                <div className="mb-12 flex h-12 w-12 items-center justify-center rounded-xl border border-flame/30 bg-flame/10 text-flame transition-all duration-500 group-hover:rotate-12 group-hover:scale-110">
+                  <Icon className="h-6 w-6" />
+                </div>
+
+                <h3 className="font-display text-xl font-bold text-stark-white sm:text-2xl">
+                  {item.title}
+                </h3>
+
+                <p className="mt-4 text-sm leading-relaxed text-stark-white/55 sm:text-base">
+                  {item.text}
+                </p>
+
+                <div className="mt-7 h-1 w-10 rounded-full bg-flame transition-all duration-500 group-hover:w-full" />
+              </motion.div>
+            );
+          })}
+        </motion.div>
+      </section>
+
+      {/* WINNERS */}
+      <section className="mb-28">
+        <Reveal>
+          <div className="mono-label mb-6 flex items-center gap-2 text-flame">
             <Trophy className="h-4 w-4" />
             // THE WINNERS
           </div>
 
-          <h2 className="font-display text-4xl font-bold leading-tight tracking-tight sm:text-6xl">
-            The spotlight.
+          <h2 className="font-display text-4xl font-black leading-tight sm:text-6xl">
+            The stars of
             <br />
-            <span className="text-[color:var(--ink-muted)]">
-              The performers.
+            <span className="bg-gradient-to-r from-[#FFC857] via-[#FF8A3D] to-vibrant-scarlet bg-clip-text text-transparent">
+              Social Loop.
             </span>
           </h2>
 
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-stark-white/60 sm:text-lg">
-            The stage was filled with incredible talent, energy and
-            unforgettable performances. Here are the participants
+          <p className="mt-6 max-w-2xl text-base leading-relaxed text-stark-white/55 sm:text-lg">
+            The stage was filled with incredible talent and
+            unforgettable performances. These were the performers
             who truly stood out.
           </p>
         </Reveal>
 
-        <div className="mb-20 space-y-4">
-          {winners.map((winner, index) => {
-            const Icon = winner.icon;
-
-            return (
+        <div className="mt-12 space-y-5">
+          {winners.map((winner, index) => (
+            <motion.div
+              key={winner.place}
+              initial={{
+                opacity: 0,
+                x: index % 2 === 0 ? -65 : 65,
+                scale: 0.96,
+              }}
+              whileInView={{
+                opacity: 1,
+                x: 0,
+                scale: 1,
+              }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{
+                duration: 0.85,
+                delay: index * 0.12,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              whileHover={{ scale: 1.015 }}
+              className="group relative overflow-hidden rounded-2xl border border-stark-white/10 bg-[#151515] p-6 sm:p-9"
+            >
               <motion.div
-                key={winner.position}
-                initial={{ opacity: 0, x: -35 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{
-                  duration: 0.75,
-                  delay: index * 0.12,
-                  ease: [0.16, 1, 0.3, 1],
+                initial={{ scaleX: 0 }}
+                whileInView={{ scaleX: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 1, delay: index * 0.12 }}
+                style={{
+                  backgroundColor: winner.color,
+                  transformOrigin: "left",
                 }}
-                className="glass-card group rounded-2xl p-6 sm:p-8"
-              >
-                <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
-                  <div
-                    className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border"
-                    style={{
-                      color: winner.color,
-                      borderColor: `${winner.color}55`,
-                      backgroundColor: `${winner.color}12`,
-                    }}
-                  >
-                    <Icon className="h-6 w-6" />
-                  </div>
+                className="absolute left-0 top-0 h-1 w-full"
+              />
 
-                  <div className="flex-1">
-                    <div className="mono-label mb-3 flex flex-wrap items-center gap-3">
-                      <span style={{ color: winner.color }}>
-                        {winner.award}
-                      </span>
-                      <span className="text-stark-white/30">
-                        / POSITION {winner.position}
-                      </span>
-                    </div>
-
-                    <h3 className="font-display text-2xl font-bold text-stark-white transition-colors duration-300 group-hover:text-flame sm:text-3xl">
-                      {winner.name}
-                    </h3>
-
-                    <p className="mt-2 text-sm font-semibold text-stark-white/80 sm:text-base">
-                      {winner.performance}
-                    </p>
-
-                    <p className="mt-3 text-sm leading-relaxed text-stark-white/50 sm:text-base">
-                      {winner.description}
-                    </p>
-                  </div>
+              <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
+                <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-stark-white/10 bg-stark-white/[0.04] text-4xl transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6">
+                  {winner.symbol}
                 </div>
-              </motion.div>
-            );
-          })}
-        </div>
 
-        {/* GALLERY */}
-        <Reveal className="mb-10">
-          <div className="mono-label mb-5 flex items-center gap-2 text-flame">
-            <Sparkles className="h-4 w-4" />
-            // THROUGH THE LENS
+                <div className="min-w-0 flex-1">
+                  <div
+                    className="mono-label mb-3"
+                    style={{ color: winner.color }}
+                  >
+                    {winner.title} · POSITION {winner.place}
+                  </div>
+
+                  <h3 className="font-display text-2xl font-black text-stark-white transition-colors duration-300 group-hover:text-flame sm:text-3xl">
+                    {winner.name}
+                  </h3>
+
+                  <p className="mt-2 font-semibold text-stark-white/80">
+                    {winner.performance}
+                  </p>
+
+                  <p className="mt-3 max-w-2xl text-sm leading-relaxed text-stark-white/50 sm:text-base">
+                    {winner.detail}
+                  </p>
+                </div>
+
+                <div className="hidden text-5xl font-black text-stark-white/[0.06] sm:block">
+                  {winner.place}
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* PHOTO GALLERY — HIDDEN UNTIL PHOTOS ARE ADDED */}
+      {galleryImages.length > 0 && (
+        <section className="mb-28">
+          <Reveal>
+            <div className="mono-label mb-6 flex items-center gap-2 text-flame">
+              <Sparkles className="h-4 w-4" />
+              // THE PHOTO ARCHIVE
+            </div>
+
+            <h2 className="font-display text-4xl font-black leading-tight sm:text-6xl">
+              Moments worth
+              <br />
+              <span className="text-stark-white/35">keeping.</span>
+            </h2>
+
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-stark-white/55">
+              The performances, the people and the memories that
+              made this event special.
+            </p>
+          </Reveal>
+
+          <div className="mt-10">
+            <Gallery images={galleryImages} />
+          </div>
+        </section>
+      )}
+
+      {/* FINAL SECTION */}
+      <section className="relative mb-8 overflow-hidden rounded-3xl border border-flame/20 bg-[#151515] px-7 py-12 sm:px-12 sm:py-16">
+
+        <motion.div
+          animate={{
+            rotate: [0, 360],
+            scale: [1, 1.2, 1],
+          }}
+          transition={{
+            duration: 22,
+            repeat: Infinity,
+            ease: "linear",
+          }}
+          className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full border-[35px] border-flame/[0.06]"
+        />
+
+        <motion.div
+          animate={{ opacity: [0.15, 0.4, 0.15] }}
+          transition={{ duration: 4, repeat: Infinity }}
+          className="pointer-events-none absolute -bottom-20 -left-20 h-64 w-64 rounded-full bg-vibrant-scarlet/20 blur-[90px]"
+        />
+
+        <Reveal>
+          <div className="mono-label mb-7 flex items-center gap-2 text-flame">
+            <Trophy className="h-4 w-4" />
+            // THE FINAL WORD
           </div>
 
-          <h2 className="font-display text-4xl font-bold leading-tight tracking-tight sm:text-6xl">
-            Moments that
+          <h2 className="relative font-display text-4xl font-black leading-[1.05] sm:text-6xl">
+            The stage may be empty.
             <br />
-            <span className="text-[color:var(--ink-muted)]">
-              stay with us.
+            <span className="text-flame">
+              The memories aren't.
             </span>
           </h2>
 
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-stark-white/60">
-            A glimpse of the performances, people and memories that
-            made Social Loop special.
+          <p className="relative mt-8 max-w-2xl text-base leading-relaxed text-stark-white/60 sm:text-lg">
+            Congratulations to Vaibhavi Aarya, Vihaan & Team
+            and Lasya Duo. And to every participant who stepped
+            onto the stage — you made Social Loop what it was.
           </p>
+
+          <motion.div
+            animate={{
+              y: [0, -7, 0],
+              rotate: [0, 4, -4, 0],
+            }}
+            transition={{
+              duration: 3,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+            className="mt-10 inline-flex items-center gap-3 rounded-full border border-flame/30 bg-flame/10 px-5 py-3 text-flame"
+          >
+            <Sparkles className="h-5 w-5" />
+            <span className="font-display text-lg font-bold">
+              SOCIAL LOOP · FOREVER A MEMORY
+            </span>
+          </motion.div>
         </Reveal>
-
-        <div className="mb-20">
-          {galleryImages.length > 0 ? (
-            <Gallery images={galleryImages} />
-          ) : (
-            <div className="glass-card rounded-2xl border border-dashed border-stark-white/20 px-6 py-12 text-center">
-              <Users className="mx-auto mb-4 h-8 w-8 text-flame" />
-
-              <p className="font-display text-xl font-semibold text-stark-white">
-                The memories are coming.
-              </p>
-
-              <p className="mono-label mt-3 text-stark-white/45">
-                ADD PHOTOS TO SRC/ASSETS/EVENTS/SOCIAL-LOOP/
-              </p>
-            </div>
-          )}
-        </div>
-
-        {/* CLOSING MESSAGE */}
-        <Reveal>
-          <div className="relative overflow-hidden rounded-3xl border border-flame/20 bg-gradient-to-br from-flame/10 via-transparent to-vibrant-scarlet/10 p-7 sm:p-12">
-            <div className="pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full bg-flame/10 blur-3xl" />
-
-            <div className="mono-label mb-6 flex items-center gap-2 text-flame">
-              <Trophy className="h-4 w-4" />
-              // UNTIL THE NEXT SPOTLIGHT
-            </div>
-
-            <h2 className="relative font-display text-3xl font-bold leading-tight sm:text-5xl">
-              Every performer made a difference.
-              <span className="text-flame">
-                {" "}Every moment made it memorable.
-              </span>
-            </h2>
-
-            <p className="relative mt-6 text-base leading-relaxed text-stark-white/65 sm:text-lg">
-              Congratulations to Vaibhavi Aarya, Vihaan & Team and
-              Lasya Duo. And to every participant who stepped onto
-              the stage — you made Social Loop what it was.
-            </p>
-
-            <p className="relative mt-6 font-display text-xl font-semibold text-stark-white">
-              Social Loop. A stage full of talent, a memory full of
-              possibilities.
-            </p>
-          </div>
-        </Reveal>
-      </EventPageShell>
-    </>
+      </section>
+    </EventPageShell>
   );
 }
 
-function DetailCard({ icon: Icon, label, value }) {
+function DetailCard({ icon: Icon, label, value, number }) {
   return (
     <motion.div
-      whileHover={{ y: -5 }}
-      transition={{ duration: 0.25 }}
-      className="glass-card rounded-2xl p-6"
+      whileHover={{
+        y: -8,
+        borderColor: "rgba(255,106,0,0.55)",
+      }}
+      transition={{ duration: 0.3 }}
+      className="group relative overflow-hidden rounded-2xl border border-stark-white/10 bg-stark-white/[0.035] p-7"
     >
-      <Icon className="h-5 w-5 text-flame" />
+      <span className="absolute right-5 top-4 font-display text-5xl font-black text-stark-white/[0.04]">
+        {number}
+      </span>
 
-      <div className="mono-label mt-5 text-stark-white/45">
+      <Icon className="h-6 w-6 text-flame transition-transform duration-500 group-hover:scale-125" />
+
+      <div className="mono-label mt-7 text-stark-white/40">
         {label}
       </div>
 
-      <div className="mt-2 font-display text-lg font-semibold text-stark-white sm:text-xl">
+      <div className="mt-2 font-display text-xl font-bold text-stark-white">
         {value}
       </div>
     </motion.div>
