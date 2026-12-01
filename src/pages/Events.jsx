@@ -1,4 +1,3 @@
-
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/events/Reveal";
@@ -10,40 +9,42 @@ import { BackToTop } from "@/components/events/BackToTop";
 import Navbar from "@/components/Navbar";
 
 /**
- * Events.jsx — BashCraft Club Events Page.
- * Displays upcoming events and the archived event collection.
+ * Events.jsx — BashCraft Club Events Archive
+ *
+ * Social Loop is now an archived event.
+ * Archive order: newest event first.
  */
 
 const upcoming = [];
 
 const archived = [
   {
-    slug: "/events/bashnex26",
+    slug: "/events/social-loop",
     index: "01",
+    title: "Social Loop",
+    category: "Stage · Freshers' Talent Show",
+    date: "13 SEP · 2026",
+  },
+  {
+    slug: "/events/bashnex26",
+    index: "02",
     title: "BashNex'26",
     category: "Flagship · The Spectrum Of Tech",
     date: "13 – 14 JUN · 2026",
   },
   {
     slug: "/events/arpit-bhayani",
-    index: "02",
+    index: "03",
     title: "TechTalk with Arpit Bhayani",
     category: "Guest Session",
     date: "ARCHIVED",
   },
   {
     slug: "/events/investathon",
-    index: "03",
+    index: "04",
     title: "Investathon",
     category: "Finance Hackathon × Zerodha",
     date: "26 · MAR",
-  },
-  {
-    slug: "/events/social-loop",
-    index: "04",
-    title: "Social Loop",
-    category: "Stage · Freshers' Talent Show",
-    date: "13 SEP · 2026",
   },
 ];
 
@@ -66,6 +67,7 @@ export default function Events() {
 
       <HeroArchive />
 
+      {/* Upcoming Events */}
       <EventList
         eyebrow="// 01 · UPCOMING"
         heading="Upcoming"
@@ -74,6 +76,7 @@ export default function Events() {
         accent="orange"
       />
 
+      {/* Archived Events */}
       <EventList
         eyebrow="// 02 · ARCHIVE"
         heading="Archived"
@@ -94,6 +97,7 @@ function EventList({ eyebrow, heading, items, empty, accent }) {
   return (
     <section className="relative border-t border-[#F5F5F0]/10 bg-[#0D0D0D] px-6 py-20 sm:px-10 sm:py-28">
       <div className="mx-auto max-w-5xl">
+
         <Reveal className="mb-10">
           <div
             className="mono-label mb-3"
@@ -113,6 +117,7 @@ function EventList({ eyebrow, heading, items, empty, accent }) {
           </p>
         ) : (
           <ul className="divide-y divide-[#F5F5F0]/10 border-y border-[#F5F5F0]/10">
+
             {items.map((it, i) => (
               <li key={it.slug}>
                 <Reveal delay={i * 0.05}>
@@ -120,6 +125,7 @@ function EventList({ eyebrow, heading, items, empty, accent }) {
                     to={it.slug}
                     className="group grid grid-cols-[auto_1fr_auto] items-center gap-4 py-6 transition sm:grid-cols-[3rem_1fr_auto_auto] sm:gap-8 sm:py-8"
                   >
+
                     <span
                       className="mono-label"
                       style={{ color: accentColor }}
@@ -154,10 +160,12 @@ function EventList({ eyebrow, heading, items, empty, accent }) {
                     >
                       <ArrowUpRight className="h-4 w-4 transition-transform duration-500 group-hover:-rotate-45" />
                     </span>
+
                   </Link>
                 </Reveal>
               </li>
             ))}
+
           </ul>
         )}
       </div>
